@@ -158,8 +158,8 @@ def get_usd_price(amount):
 	if CHAIN_ID == 1 and POOL_ID == 13:
 		decimals = 1e18
 	# Chain BSC : BUSD / USDT / USDD
-	elif CHAIN_ID == 2:
-		decimals = 1e18
+	# elif CHAIN_ID == 2:
+	#	decimals = 1e18
 	# Chain Arbitrum : ETH
 	elif CHAIN_ID == 10 and POOL_ID == 13:
 		decimals = 1e18
