@@ -9,6 +9,7 @@ GLOBAL_TOTAL_AVG	=	0;
 
 var API_URL			=	"https://krtarub6bgorw73mx7daadxgcu0vugit.lambda-url.us-east-1.on.aws/stargateAPI?";
 var chainsList		=	['ethereum', 'binance', 'avalanche', 'polygon', 'arbitrum', 'optimism', 'fantom'];
+var chainsIDList	=	[1,2,6,9,10,11,12];
 var chart_option	=	{ elements: { point: { radius: 0 } }, plugins: { legend: { display: false,  } }, scales: { y: { grid: { borderColor: '#ffffff30' , tickColor: '#ffffff30', color: '#ffffff10'} ,ticks: { color: '#ffffff80', font:'Open Sans'  } }, x: { grid: { borderColor: '#ffffff30' , tickColor: '#ffffff30', color: '#ffffff10' } ,ticks: { color: '#ffffff80', font:'Open Sans' } } } };
 
 // show left bar
@@ -16,7 +17,23 @@ $('#contentLeftBar').fadeIn();
  
     
     
-    
+
+function backToHome(page) {
+    	if(page == 1) {
+    		$('#userLeftBar').hide('slide');
+    		$('#transfersLeftBar').hide('slide');
+    		$('#leftHide').css('opacity', '1');
+
+    		$('#contentUserProfil').hide('slide',{direction: "up" });
+    		$('#contentTransfers').hide('slide', {direction: "up" });
+    		
+    		$('#contentHome').show('slide');
+    		
+    		$('.trTransfers').remove();
+    		$('#transfersResultTxs').append('<tr class="trTransfers"><td colspan=11"><br/><br/><br/><br/><center><i class="fa-thin fa-spinner-third fa-spin" style="font-size:83px;"></i><div style="margin-top:10px;">loading...</div></center></td></tr>');
+    	}
+    }
+
 function showHomeSupply(chainName) {
 	$('.homeTabSup').hide();
 	$('.logoHomeSupply').css('opacity', '0.3');
@@ -84,8 +101,11 @@ function initHomePage() {
 	});
 
 
+	
 	$.get("https://www.binance.com/api/v3/avgPrice?symbol=STGUSDT", function (binance) {
+	
 	var STG_PRICE	=	binance['price'];
+	var SUPPLY_ARR	=	[];
 	
 	$('#HOME_STG_PRICE').html('<span class="blue">$</span>'+Intl.NumberFormat('en-US', {}).format(STG_PRICE));
 	
@@ -100,11 +120,21 @@ function initHomePage() {
 				$('#HOME_MARKETCAP').html(MARKET_CAP);
 				$('#HOME_CIRCSUPPLY').html(Intl.NumberFormat('en-US', {}).format(CIRC_SUPPLY));
 			} else {
-			
-			
-				if(apiData["amount"] > 0) { color = "tdGreen"; } else { color = "tdRed"; }
-				$('#homeTableSupply_'+apiData["chainName"].toLowerCase()).append('<tr><td class="tdHome">'+apiData["chainName"]+'</td><td class="tdHome">'+apiData["description"]+'</td><td class="tdHome" style="opacity:0.7;font-size:13px;cursor:pointer;">'+apiData["contract"]+'</td><td class="tdHome '+color+' ">'+Intl.NumberFormat('en-US', {}).format(apiData["amount"])+'</td></tr>');
-			
+				
+				var current_name	=	apiData["chainName"].toLowerCase()+"_"+apiData["description"].toLowerCase().split(' ').join('_')+"_"+apiData["contract"];
+				
+				
+				
+				if(!SUPPLY_ARR.includes(current_name)) {
+				
+					SUPPLY_ARR.push(current_name);
+					if(apiData["amount"] > 0) { color = "tdGreen"; } else { color = "tdRed"; }
+					if(apiData["amount"] != 0) {
+					$('#homeTableSupply_'+apiData["chainName"].toLowerCase()).append('<tr><td class="tdHome">'+apiData["chainName"]+'</td><td class="tdHome">'+apiData["description"]+'</td><td class="tdHome" style="opacity:0.7;font-size:13px;cursor:pointer;">'+apiData["contract"]+'</td><td class="tdHome '+color+' ">'+Intl.NumberFormat('en-US', {}).format(apiData["amount"])+'</td></tr>');
+					} else { }
+				
+				} else { }
+				
 			}
 			
 			
